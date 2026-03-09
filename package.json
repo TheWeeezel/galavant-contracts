@@ -1,0 +1,22 @@
+{
+  "name": "galavant-contracts",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:sat && npm run build:bike && npm run build:part && npm run build:converter",
+    "build:sat": "asc assembly/tokens/index.ts --config asconfig.json --target debug --use abort=assembly/tokens/index/abort -o build/sat.wasm -t build/sat.wat",
+    "build:bike": "asc assembly/nft/bike-index.ts --config asconfig.json --target debug --use abort=assembly/nft/bike-index/abort -o build/bike-nft.wasm -t build/bike-nft.wat",
+    "build:part": "asc assembly/nft/part-index.ts --config asconfig.json --target debug --use abort=assembly/nft/part-index/abort -o build/part-nft.wasm -t build/part-nft.wat",
+    "build:converter": "asc assembly/game/index.ts --config asconfig.json --target debug --use abort=assembly/game/index/abort -o build/token-converter.wasm -t build/token-converter.wat",
+    "clean": "rm -rf build/*"
+  },
+  "dependencies": {
+    "@btc-vision/as-bignum": "latest",
+    "@btc-vision/btc-runtime": "rc"
+  },
+  "devDependencies": {
+    "@btc-vision/assemblyscript": "latest",
+    "@btc-vision/opnet-transform": "latest",
+    "@assemblyscript/loader": "latest"
+  }
+}
